@@ -1,0 +1,1446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Geetha Priya Kanikireddy">
+<meta name="theme-color" content="#080A0F">
+<link rel="canonical" href="https://geethapriya1625.github.io/">
+<meta property="og:url" content="https://geethapriya1625.github.io/">
+<meta property="og:image" content="https://geethapriya1625.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://geethapriya1625.github.io/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Geetha Priya Kanikireddy | Software Engineer &amp; AI Engineer</title>
+<meta name="description" content="Software Engineer and M.S. Computer Science candidate at the University of Georgia specializing in Java, Spring Boot, Python, REST APIs, full-stack development, and AI engineering.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geetha Priya Kanikireddy | Software Engineer &amp; AI Engineer">
+<meta property="og:description" content="Software Engineer and M.S. Computer Science candidate at the University of Georgia specializing in Java, Spring Boot, Python, REST APIs, full-stack development, and AI engineering.">
+<meta property="og:site_name" content="Geetha Priya Kanikireddy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Geetha Priya Kanikireddy | Software Engineer &amp; AI Engineer">
+<meta name="twitter:description" content="Production Java/Spring Boot engineering, REST APIs and SQL, extended into Python-based AI and retrieval systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* ============================================================
+   Tokens — this page commits to a single dark visual world.
+   Every color is painted explicitly so it holds on any host ground.
+   ============================================================ */
+:root{
+  color-scheme: dark;
+  --ground:#080A0F;
+  --ground-2:#0B0E15;
+  --surface:#0F131B;
+  --surface-2:#141926;
+  --line:rgba(150,170,220,.13);
+  --line-strong:rgba(150,170,220,.24);
+  --text:#E9ECF4;
+  --text-dim:#B4BCCD;
+  --muted:#8D95A8;
+  --faint:#646C7E;
+  --accent:#5B7CFA;
+  --accent-soft:rgba(91,124,250,.13);
+  --violet:#9E7BFF;
+  --live:#56D6A0;
+
+  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --step--1:clamp(.78rem,.76rem + .1vw,.84rem);
+  --step-0:clamp(.98rem,.95rem + .15vw,1.06rem);
+  --step-1:clamp(1.12rem,1.05rem + .35vw,1.3rem);
+  --step-2:clamp(1.45rem,1.3rem + .7vw,1.95rem);
+  --step-3:clamp(1.9rem,1.6rem + 1.4vw,2.9rem);
+  --step-4:clamp(2.5rem,1.9rem + 3vw,4.6rem);
+
+  --rail:clamp(1.25rem,4vw,4.5rem);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.7,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:var(--f-body);
+  font-size:var(--step-0);
+  line-height:1.65;
+  font-weight:300;
+  letter-spacing:.005em;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.12;letter-spacing:-.022em;text-wrap:balance;margin:0}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:rgba(91,124,250,.32);color:#fff}
+
+/* ambient lighting — fixed, cheap, non-interactive */
+.aura{position:fixed;inset:0;pointer-events:none;z-index:0}
+.aura::before,.aura::after{content:"";position:absolute;border-radius:50%;filter:blur(110px);opacity:.5}
+.aura::before{width:52vw;height:52vw;top:-22vw;right:-14vw;background:radial-gradient(circle,rgba(91,124,250,.24),transparent 68%)}
+.aura::after{width:44vw;height:44vw;top:52vh;left:-18vw;background:radial-gradient(circle,rgba(158,123,255,.16),transparent 68%)}
+
+.shell{position:relative;z-index:1}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--rail)}
+
+/* ---------------- nav ---------------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  border-bottom:1px solid transparent;
+  background:transparent;
+  transition:background .35s var(--ease),border-color .35s var(--ease),backdrop-filter .35s var(--ease);
+}
+.nav[data-stuck="true"]{
+  background:rgba(8,10,15,.78);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:1.5rem;height:66px}
+.logo{
+  font-family:var(--f-display);font-weight:700;font-size:1.02rem;letter-spacing:-.03em;
+  text-decoration:none;display:inline-flex;align-items:baseline;gap:.42rem;margin-right:auto;
+}
+.logo b{font-weight:700;white-space:nowrap}
+.logo-mark{display:inline}
+.logo-full{display:none}
+@media (min-width:640px){.logo-mark{display:none}.logo-full{display:inline}}
+.logo span{font-family:var(--f-mono);font-size:.7rem;font-weight:400;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+.nav-links{display:none;align-items:center;gap:.15rem}
+.nav-links a{
+  text-decoration:none;color:var(--text-dim);font-size:.86rem;font-weight:400;
+  padding:.5rem .68rem;border-radius:7px;transition:color .2s var(--ease),background .2s var(--ease);
+}
+.nav-links a:hover{color:var(--text);background:rgba(150,170,220,.07)}
+.nav-links a[aria-current="true"]{color:var(--text)}
+.nav-links a[aria-current="true"]::after{
+  content:"";display:block;height:1.5px;margin-top:3px;border-radius:2px;background:var(--accent);
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+  font-family:var(--f-body);font-size:.86rem;font-weight:500;letter-spacing:.005em;
+  padding:.6rem 1.05rem;border-radius:9px;border:1px solid var(--line-strong);
+  color:var(--text);background:rgba(150,170,220,.05);
+  transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);
+  cursor:pointer;
+}
+.btn:hover{transform:translateY(-1px);border-color:rgba(91,124,250,.5);background:rgba(91,124,250,.1)}
+.btn-primary{
+  background:linear-gradient(180deg,#6B88FB,#4A6BF0);
+  border-color:rgba(120,150,255,.6);color:#fff;font-weight:500;
+  box-shadow:0 6px 22px -10px rgba(91,124,250,.9);
+}
+.btn-primary:hover{background:linear-gradient(180deg,#7C96FC,#5677F3);border-color:rgba(150,175,255,.8)}
+.btn svg{width:15px;height:15px;flex:none}
+.nav .btn{padding:.5rem .9rem}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:9px;border:1px solid var(--line-strong);background:rgba(150,170,220,.05);color:var(--text);cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+@media (min-width:1010px){
+  .nav-links{display:flex}
+  .menu-btn{display:none}
+}
+.drawer{display:none;border-bottom:1px solid var(--line);background:rgba(10,13,20,.97);backdrop-filter:blur(14px)}
+.drawer[data-open="true"]{display:block}
+@media (min-width:1010px){.drawer{display:none !important}}
+.drawer ul{display:flex;flex-direction:column;padding-block:.6rem 1.1rem}
+.drawer a{text-decoration:none;color:var(--text-dim);padding:.7rem .1rem;border-bottom:1px solid var(--line);font-size:.95rem}
+.drawer li:last-child a{border-bottom:0}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:.7rem 1rem;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+
+/* ---------------- section furniture ---------------- */
+.section{padding-block:clamp(4.5rem,9vw,8rem);position:relative}
+.section + .section{border-top:1px solid var(--line)}
+.eyebrow{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--faint);display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem;
+}
+.eyebrow::after{content:"";height:1px;flex:1;max-width:110px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+.s-title{font-size:var(--step-3);margin-bottom:.9rem}
+.s-lede{color:var(--muted);font-size:var(--step-1);font-weight:300;max-width:62ch;line-height:1.55}
+
+/* ---------------- hero ---------------- */
+.hero{padding-block:clamp(3.2rem,7vw,6rem) clamp(4rem,8vw,7rem);position:relative}
+.hero-grid{display:grid;gap:clamp(2.6rem,5vw,4rem);align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}}
+.status{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .85rem .4rem .7rem;
+  border:1px solid var(--line);border-radius:999px;background:rgba(150,170,220,.045);
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;color:var(--text-dim);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px rgba(86,214,160,.16);flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .dot{animation:pulse 2.8s var(--ease) infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(86,214,160,.16)}50%{box-shadow:0 0 0 6px rgba(86,214,160,.04)}}
+}
+.hero h1{font-size:var(--step-4);font-weight:600;letter-spacing:-.038em;margin-block:1.4rem 0;line-height:1.02}
+.hero h1 .ln{display:block}
+.hero h1 em{font-style:normal;color:var(--text-dim);font-weight:300}
+.hero-role{
+  font-family:var(--f-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin-top:1.2rem;
+}
+.hero-lead{font-size:var(--step-1);color:var(--text-dim);max-width:56ch;margin-top:1.15rem;font-weight:300;line-height:1.5}
+.hero-sub{color:var(--muted);max-width:60ch;margin-top:1rem;font-size:var(--step-0)}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:1.5rem;
+  font-family:var(--f-mono);font-size:.76rem;color:var(--muted);letter-spacing:.02em;
+}
+.hero-meta span{display:inline-flex;align-items:center;gap:.5rem}
+.hero-meta span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--accent)}
+.cta-row{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2rem}
+.links-row{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.7rem}
+.tlink{
+  display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;color:var(--muted);
+  font-size:.86rem;transition:color .2s var(--ease);
+}
+.tlink svg{width:15px;height:15px}
+.tlink:hover{color:var(--text)}
+.tlink::after{content:"";position:absolute}
+
+/* hero diagram */
+.diagram-card{
+  border:1px solid var(--line);border-radius:16px;background:
+    linear-gradient(180deg,rgba(20,25,38,.86),rgba(11,14,21,.86));
+  padding:clamp(1.1rem,2.4vw,1.6rem);position:relative;overflow:hidden;
+}
+.diagram-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 80% 0%,rgba(91,124,250,.12),transparent 60%);
+}
+.diagram-head{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+  margin-bottom:.9rem;position:relative;
+}
+.diagram-card svg{display:block;width:100%;height:auto;position:relative}
+.n-box{fill:rgba(20,25,38,.9);stroke:var(--line-strong)}
+.n-box-accent{fill:rgba(91,124,250,.12);stroke:rgba(91,124,250,.55)}
+.n-label{fill:#D7DCE8;font-family:var(--f-body);font-size:11.5px;font-weight:400}
+.n-sub{fill:#7A8296;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.08em}
+.n-title{fill:#6E7689;font-family:var(--f-mono);font-size:9px;letter-spacing:.16em}
+.edge{stroke:var(--line-strong);stroke-width:1.15;fill:none}
+.edge-flow{stroke:var(--accent);stroke-width:1.3;fill:none;stroke-dasharray:5 7;opacity:.85}
+@media (prefers-reduced-motion:no-preference){
+  .edge-flow{animation:flow 1.9s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-24}}
+}
+.edge-flow.v{stroke:var(--violet)}
+
+/* ---------------- hero 3D stack + node field ---------------- */
+.field{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;opacity:.55;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-visual{display:grid;gap:1.4rem;justify-items:center}
+.stage{
+  width:100%;
+  height:clamp(250px,34vw,380px);
+  perspective:1200px;
+  perspective-origin:50% 42%;
+  display:grid;place-items:center;
+  position:relative;
+}
+.stack3d{
+  position:relative;
+  width:min(320px,72vw);
+  height:min(200px,45vw);
+  transform-style:preserve-3d;
+  transform:rotateX(58deg) rotateZ(-38deg) translateZ(0);
+  transition:transform .5s var(--ease);
+  will-change:transform;
+}
+.plane{
+  position:absolute;inset:0;
+  border-radius:14px;
+  border:1px solid rgba(150,170,220,.28);
+  background:linear-gradient(135deg,rgba(24,30,46,.92),rgba(13,17,26,.86));
+  box-shadow:0 22px 45px -28px rgba(0,0,0,.95);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:12px 14px;
+  transform-style:preserve-3d;
+}
+.plane::before{
+  content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;
+  background:
+    linear-gradient(115deg,rgba(91,124,250,.16),transparent 46%),
+    repeating-linear-gradient(90deg,rgba(150,170,220,.045) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(0deg,rgba(150,170,220,.045) 0 1px,transparent 1px 26px);
+}
+.plane .pl{
+  font-family:var(--f-display);font-size:14px;font-weight:600;color:#EDF0F7;letter-spacing:-.01em;position:relative;
+}
+.plane .ps{
+  font-family:var(--f-mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:#8E97AC;margin-top:3px;position:relative;
+}
+.p1{transform:translateZ(132px);border-color:rgba(126,152,255,.5)}
+.p2{transform:translateZ(88px)}
+.p3{transform:translateZ(44px)}
+.p4{transform:translateZ(0)}
+.pai{
+  transform:translate3d(58%,-46%,176px) scale(.84);
+  border-color:rgba(158,123,255,.55);
+  background:linear-gradient(135deg,rgba(46,32,74,.92),rgba(16,14,28,.88));
+}
+.pai::before{background:linear-gradient(115deg,rgba(158,123,255,.26),transparent 48%)}
+.pai .pl{color:#F3EFFF}
+.pai .ps{color:#A99BC6}
+.spine{
+  position:absolute;left:50%;top:50%;width:2px;height:132px;
+  margin-left:-1px;
+  transform-origin:top center;
+  transform:rotateX(90deg) translateY(-66px) translateZ(0);
+  background:linear-gradient(180deg,rgba(91,124,250,.85),rgba(91,124,250,.05));
+}
+.packet{
+  position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;
+  border-radius:50%;background:var(--accent);
+  box-shadow:0 0 12px 3px rgba(91,124,250,.55);
+}
+@media (prefers-reduced-motion:no-preference){
+  .packet{animation:drop 3.4s var(--ease) infinite}
+  .k2{animation-delay:1.15s}
+  .k3{animation-delay:2.3s;background:var(--violet);box-shadow:0 0 12px 3px rgba(158,123,255,.55)}
+  @keyframes drop{
+    0%{transform:translateZ(132px);opacity:0}
+    12%{opacity:1}
+    88%{opacity:1}
+    100%{transform:translateZ(0);opacity:0}
+  }
+  .stack3d{animation:hover3d 9s ease-in-out infinite}
+  @keyframes hover3d{
+    0%,100%{transform:rotateX(58deg) rotateZ(-38deg) translateZ(0)}
+    50%{transform:rotateX(54deg) rotateZ(-33deg) translateZ(10px)}
+  }
+  .stage[data-pointer="true"] .stack3d{animation:none}
+}
+.stack-legend{display:grid;gap:.42rem;width:100%;max-width:340px}
+.stack-legend li{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--f-mono);font-size:.71rem;letter-spacing:.04em;color:var(--text-dim);
+}
+.stack-legend b{margin-left:auto;font-weight:400;color:var(--faint);font-size:.67rem;text-align:right}
+.stack-legend i{width:14px;height:3px;border-radius:2px;flex:none}
+.lg1{background:#7E98FF}.lg2{background:#5B7CFA}.lg3{background:#4763C9}
+.lg4{background:#33477F}.lg5{background:var(--violet)}
+@media (max-width:820px){
+  .pai{transform:translate3d(26%,-40%,150px) scale(.76)}
+}
+@media (max-width:600px){
+  .stack3d{transform:rotateX(52deg) rotateZ(-30deg)}
+  .stage{height:clamp(230px,58vw,290px);overflow:hidden;perspective-origin:50% 50%}
+  .pai{display:none}
+  .hero-visual{gap:.9rem}
+  .stack-legend b{display:none}
+  .stack-legend .ai-note{color:var(--faint)}
+}
+
+/* ---------------- pointer tilt + glare ---------------- */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .5s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+  position:relative;
+}
+.tilt.live{transition:transform .12s linear,border-color .35s var(--ease),background .35s var(--ease)}
+.glare{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  transition:opacity .35s var(--ease);
+  background:radial-gradient(340px circle at var(--gx,50%) var(--gy,50%),rgba(122,152,255,.14),transparent 62%);
+}
+.tilt:hover .glare{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){
+  .tilt{transform:none !important}
+  .glare{display:none}
+}
+
+/* ---------------- depth accents ---------------- */
+.eyebrow{position:relative}
+.s-title{position:relative}
+
+/* ---------------- about ---------------- */
+.about-grid{display:grid;gap:clamp(2rem,4vw,3.6rem)}
+@media (min-width:900px){.about-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.about-body p + p{margin-top:1.05rem}
+.about-body{color:var(--text-dim);font-size:var(--step-1);line-height:1.6;font-weight:300}
+.about-body strong{color:var(--text);font-weight:500}
+.facts{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+@media (min-width:520px){.facts{grid-template-columns:1fr 1fr}}
+.fact{background:var(--surface);padding:1.15rem 1.25rem}
+.fact dt{font-family:var(--f-mono);font-size:.67rem;letter-spacing:.17em;text-transform:uppercase;color:var(--faint);margin-bottom:.45rem}
+.fact dd{margin:0;font-size:.93rem;color:var(--text-dim);line-height:1.45}
+.fact dd b{color:var(--text);font-weight:500;font-family:var(--f-display);font-size:1.5rem;letter-spacing:-.02em;display:block;margin-bottom:.1rem}
+
+/* ---------------- experience ---------------- */
+.timeline{margin-top:clamp(2.5rem,5vw,3.5rem);position:relative;display:grid;gap:1.1rem}
+.xp{
+  position:relative;border:1px solid var(--line);border-radius:15px;background:var(--surface);
+  padding:clamp(1.3rem,2.6vw,2rem);
+  transition:border-color .35s var(--ease),background .35s var(--ease),transform .35s var(--ease);
+}
+.xp::before{
+  content:"";position:absolute;left:0;top:1.6rem;bottom:1.6rem;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--accent),rgba(91,124,250,0));opacity:0;transition:opacity .35s var(--ease);
+}
+.xp:hover{border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-2px)}
+.xp:hover::before{opacity:.9}
+.xp-head{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:baseline;justify-content:space-between}
+.xp h3{font-size:var(--step-2);font-weight:600}
+.xp .org{color:var(--accent);font-size:.98rem;font-weight:400;margin-top:.3rem;font-family:var(--f-body)}
+.when{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;color:var(--faint);white-space:nowrap;text-transform:uppercase}
+.xp ul{margin-top:1.15rem;display:grid;gap:.6rem}
+.xp li{position:relative;padding-left:1.35rem;color:var(--text-dim);font-size:.95rem;line-height:1.55}
+.xp li::before{
+  content:"";position:absolute;left:0;top:.62em;width:6px;height:1.5px;border-radius:2px;background:var(--accent);opacity:.75;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem}
+.tag{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.045em;color:var(--text-dim);
+  padding:.28rem .6rem;border:1px solid var(--line);border-radius:6px;background:rgba(150,170,220,.045);
+  transition:border-color .2s var(--ease),color .2s var(--ease);
+}
+.xp:hover .tag,.proj:hover .tag{border-color:var(--line-strong)}
+
+/* ---------------- projects ---------------- */
+.projects{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;gap:1.1rem}
+.proj{
+  border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;
+  transition:border-color .35s var(--ease),background .35s var(--ease);
+}
+.proj:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.proj-top{display:grid;gap:clamp(1.4rem,3vw,2.4rem);padding:clamp(1.3rem,2.6vw,2rem)}
+@media (min-width:900px){.proj-top{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center}}
+.proj-index{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.2em;color:var(--faint);margin-bottom:.7rem}
+.proj h3{font-size:var(--step-2);margin-bottom:.85rem}
+.pblock{display:grid;gap:.75rem;margin-top:1.1rem}
+.pline{display:grid;grid-template-columns:88px minmax(0,1fr);gap:.9rem;align-items:start}
+.pline dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);padding-top:.28em}
+.pline dd{margin:0;color:var(--text-dim);font-size:.94rem;line-height:1.55}
+.proj-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.5rem}
+.ghost{
+  display:inline-flex;align-items:center;gap:.5rem;background:none;border:1px solid var(--line-strong);
+  color:var(--text);font-family:var(--f-body);font-size:.85rem;font-weight:500;padding:.55rem 1rem;border-radius:9px;cursor:pointer;
+  transition:border-color .25s var(--ease),background .25s var(--ease),color .25s var(--ease);
+}
+.ghost:hover{border-color:rgba(91,124,250,.55);background:rgba(91,124,250,.1)}
+.ghost .chev{width:14px;height:14px;transition:transform .35s var(--ease)}
+.ghost[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.placeholder{
+  font-family:var(--f-mono);font-size:.7rem;color:var(--faint);letter-spacing:.06em;
+  border:1px dashed var(--line-strong);border-radius:8px;padding:.5rem .7rem;
+}
+
+.diagram-mini{border:1px solid var(--line);border-radius:13px;background:rgba(8,10,15,.55);padding:1rem .9rem}
+.diagram-mini svg{display:block;width:100%;height:auto}
+
+/* case study */
+.case{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.case[data-open="true"]{grid-template-rows:1fr}
+.case-in{overflow:hidden}
+.case-body{
+  border-top:1px solid var(--line);padding:clamp(1.4rem,3vw,2.2rem);
+  background:linear-gradient(180deg,rgba(8,10,15,.5),rgba(8,10,15,0));
+  display:grid;gap:1.6rem;
+}
+@media (min-width:820px){.case-body{grid-template-columns:1fr 1fr;gap:1.6rem 2.6rem}}
+.case-block h4{
+  font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.6rem;
+}
+.case-block p{color:var(--text-dim);font-size:.93rem;line-height:1.62}
+.case-block ul{display:grid;gap:.5rem}
+.case-block li{position:relative;padding-left:1.15rem;color:var(--text-dim);font-size:.93rem;line-height:1.55}
+.case-block li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:1px;background:var(--violet);opacity:.7}
+.case-block.full{grid-column:1/-1}
+.case-block.full .stack{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* ---------------- skills ---------------- */
+.legend{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem;font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.5rem}
+.key{width:22px;height:8px;border-radius:3px;border:1px solid var(--line-strong);background:rgba(91,124,250,.16)}
+.key.learn{background:transparent;border-style:dashed}
+.skills{margin-top:2.4rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:700px){.skills{grid-template-columns:1fr 1fr}}
+@media (min-width:1080px){.skills{grid-template-columns:repeat(3,1fr)}}
+.sgroup{background:var(--surface);padding:1.4rem 1.35rem}
+.sgroup h3{
+  font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem;
+}
+.sgroup h3 i{width:5px;height:5px;border-radius:50%;background:var(--accent);font-style:normal;flex:none}
+.sgroup.learning h3 i{background:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  font-family:var(--f-mono);font-size:.75rem;color:var(--text-dim);padding:.34rem .66rem;border-radius:7px;
+  border:1px solid var(--line-strong);background:rgba(91,124,250,.09);
+  transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+}
+.chip:hover{background:rgba(91,124,250,.2);color:var(--text);transform:translateY(-1px)}
+.learning .chip{background:transparent;border-style:dashed;color:var(--muted)}
+.learning .chip:hover{background:rgba(150,170,220,.06)}
+.snote{margin-top:1rem;font-size:.8rem;color:var(--faint);line-height:1.5}
+
+/* ---------------- philosophy ---------------- */
+.principles{margin-top:2.6rem;display:grid;gap:1px;background:var(--line);border-block:1px solid var(--line)}
+@media (min-width:760px){.principles{grid-template-columns:1fr 1fr}}
+@media (min-width:1120px){.principles{grid-template-columns:repeat(4,1fr)}}
+.principle{background:var(--ground);padding:1.7rem 1.3rem 1.9rem;transition:background .35s var(--ease)}
+.principle:hover{background:var(--surface)}
+.principle b{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;color:var(--accent);display:block;margin-bottom:.85rem}
+.principle h3{font-size:1.06rem;margin-bottom:.6rem;font-weight:600}
+.principle p{color:var(--muted);font-size:.9rem;line-height:1.6}
+
+/* ---------------- education ---------------- */
+.edu{margin-top:2.4rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:820px){.edu{grid-template-columns:1fr 1fr}}
+.edu-item{background:var(--surface);padding:1.6rem 1.5rem}
+.edu-item h3{font-size:1.15rem;margin-bottom:.35rem}
+.edu-item .deg{color:var(--text-dim);font-size:.95rem}
+.edu-item .meta{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:var(--f-mono);font-size:.73rem;color:var(--faint);letter-spacing:.05em}
+
+/* ---------------- contact ---------------- */
+.contact{text-align:left}
+.contact h2{font-size:var(--step-4);letter-spacing:-.035em;max-width:16ch;line-height:1.02}
+.contact .s-lede{margin-top:1.3rem}
+.contact .cta-row{margin-top:2.2rem}
+.coords{margin-top:2.6rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+@media (min-width:700px){.coords{grid-template-columns:repeat(3,1fr)}}
+.coord{background:var(--surface);padding:1.1rem 1.2rem;display:grid;gap:.35rem}
+.coord dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;color:var(--faint)}
+.coord dd{margin:0;font-family:var(--f-mono);font-size:.85rem;color:var(--text-dim);word-break:break-word}
+.coord dd a{text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.coord dd a:hover{color:var(--text);border-color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding-block:2.2rem 3rem}
+.foot{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;justify-content:space-between;align-items:center;
+  font-family:var(--f-mono);font-size:.72rem;color:var(--faint);letter-spacing:.05em}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--text-dim)}
+
+/* ---------------- certifications ---------------- */
+.certs{margin-top:1.6rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:1.4rem 1.5rem}
+.certs h3{font-family:var(--f-mono);font-size:.68rem;font-weight:500;letter-spacing:.19em;text-transform:uppercase;color:var(--faint);margin-bottom:1rem}
+
+
+/* ---------------- responsive refinements ---------------- */
+@media (max-width:460px){
+  .pline{grid-template-columns:1fr;gap:.3rem}
+  .pline dt{padding-top:0}
+  .hero-meta{gap:.35rem .9rem}
+  .cta-row .btn{flex:1 1 auto;justify-content:center}
+  .facts{grid-template-columns:1fr}
+  .foot{justify-content:flex-start;gap:.5rem}
+}
+@media (min-width:1400px){
+  :root{--maxw:1280px}
+  .hero h1{font-size:clamp(3rem,2.2rem + 2.4vw,5rem)}
+}
+@media (min-width:1100px) and (max-width:1399px){
+  .case-body{gap:1.7rem 3rem}
+}
+.diagram-mini{overflow-x:auto}
+.tags,.chips,.stack{max-width:100%}
+
+/* ---------------- entrance motion ---------------- */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rise.in{opacity:1;transform:none}
+  .rise.d1{transition-delay:.07s}.rise.d2{transition-delay:.14s}.rise.d3{transition-delay:.21s}
+  .rise.d4{transition-delay:.28s}.rise.d5{transition-delay:.35s}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition-duration:.01ms !important}
+}
+@media print{
+  .aura,.nav,.diagram-card,.diagram-mini{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+
+</head>
+<body>
+<noscript><style>.rise{opacity:1 !important;transform:none !important}.field,.stage{display:none}</style></noscript>
+<a class="skip" href="#main">Skip to content</a>
+<div class="aura" aria-hidden="true"></div>
+
+<div class="shell">
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><b class="logo-full">Geetha Priya Kanikireddy</b><b class="logo-mark">GK</b> <span>SWE</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="GeethaPriyaResume.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      Resume
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="drawer" id="drawer" data-open="false">
+    <div class="wrap">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="status rise in"><span class="dot" aria-hidden="true"></span> Open to Software Engineering &amp; AI Engineering roles</p>
+      <h1 class="rise d1"><span class="ln">Geetha Priya</span><span class="ln"><em>Kanikireddy</em></span></h1>
+      <p class="hero-role rise d1">Software Engineer · Backend &amp; Full-Stack · AI / GenAI</p>
+      <p class="hero-lead rise d2">I build scalable backend systems and intelligent, AI-powered applications.</p>
+      <p class="hero-sub rise d2">Production Java and Spring Boot services, REST APIs, SQL data models, and modern React/Angular frontends — now extended into Python-based retrieval and Generative AI workflows. Backend architecture through to user experience.</p>
+      <p class="hero-meta rise d3">
+        <span>M.S. Computer Science, University of Georgia</span>
+        <span>Graduating December 2026</span>
+        <span>Atlanta, GA</span>
+      </p>
+      <div class="cta-row rise d3">
+        <a class="btn btn-primary" href="#projects">
+          View My Work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn" href="GeethaPriyaResume.pdf" target="_blank" rel="noopener">
+          View Resume
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        </a>
+      </div>
+      <div class="links-row rise d4">
+        <a class="tlink" href="https://www.linkedin.com/in/kanikireddy" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.47-2.2 3v5.8h-4z"/></svg>
+          LinkedIn
+        </a>
+        <a class="tlink" href="https://github.com/geethapriya1625" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+        <a class="tlink" href="mailto:GeethaPriya.K@uga.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual rise d3">
+      <div class="stage" id="stage">
+        <div class="stack3d" id="stack3d">
+          <div class="plane p1"><span class="pl">Interface</span><span class="ps">React · Angular · TypeScript</span></div>
+          <div class="plane p2"><span class="pl">REST API</span><span class="ps">Contracts · Validation</span></div>
+          <div class="plane p3"><span class="pl">Services</span><span class="ps">Java · Spring Boot</span></div>
+          <div class="plane p4"><span class="pl">Data</span><span class="ps">SQL Server · JPA</span></div>
+          <div class="plane pai"><span class="pl">Retrieval &amp; LLM</span><span class="ps">Python · RAG · Validated JSON</span></div>
+          <div class="spine" aria-hidden="true"></div>
+          <div class="packet k1" aria-hidden="true"></div>
+          <div class="packet k2" aria-hidden="true"></div>
+          <div class="packet k3" aria-hidden="true"></div>
+        </div>
+      </div>
+      <ul class="stack-legend">
+        <li><i class="lg1"></i>Interface <b>React · Angular · TS</b></li>
+        <li><i class="lg2"></i>REST API <b>Contracts · Validation</b></li>
+        <li><i class="lg3"></i>Services <b>Java · Spring Boot</b></li>
+        <li><i class="lg4"></i>Data <b>SQL Server · JPA</b></li>
+        <li class="ai-note"><i class="lg5"></i>AI branch <b>Retrieval · RAG · JSON</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <p class="eyebrow rise">About</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="s-title rise">Engineering reliable software. Exploring what AI makes possible.</h2>
+        <div class="about-body rise d1">
+          <p>I'm a Software Engineer and M.S. Computer Science student at the University of Georgia with professional experience building production applications across <strong>backend services, APIs, databases, frontend interfaces, and deployment workflows</strong>.</p>
+          <p>Before graduate school I worked at <strong>CrimsonLogic</strong> building and supporting enterprise software using Java, Spring Boot, Hibernate/JPA, SQL Server, React/Angular, TypeScript, and CI/CD tooling.</p>
+          <p>At UGA, my work has expanded into <strong>AI engineering, structured data systems, automation, retrieval workflows, and human-in-the-loop AI systems</strong> — including a Python RAG agent with structured output validation, and coding agents as a daily workflow where every generated change gets reviewed before it lands.</p>
+          <p>I'm especially interested in engineering roles where strong software fundamentals and emerging AI capabilities intersect.</p>
+        </div>
+      </div>
+      <dl class="facts rise d2">
+        <div class="fact"><dt>Production APIs</dt><dd><b>30+</b>REST/J2EE endpoints across 8 enterprise workflows</dd></div>
+        <div class="fact"><dt>Data architecture</dt><dd><b>22</b>table relational model, 9 automation pipelines, 120-field intake</dd></div>
+        <div class="fact"><dt>Professional experience</dt><dd><b>2+ yrs</b>Software Engineer, CrimsonLogic (Feb 2023 – May 2025)</dd></div>
+        <div class="fact"><dt>Current</dt><dd><b>M.S. CS</b>University of Georgia · December 2026</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <p class="eyebrow rise">Experience</p>
+    <h2 class="s-title rise">Where the work has happened</h2>
+    <p class="s-lede rise d1">Production enterprise engineering, research-grade AI workflows, and operational systems built end to end.</p>
+
+    <div class="timeline">
+      <article class="xp rise">
+        <div class="xp-head">
+          <div>
+            <h3>AI Engineering Intern</h3>
+            <p class="org">University of Georgia</p>
+          </div>
+          <p class="when">May 2026 — Present</p>
+        </div>
+        <ul>
+          <li>Took a system from concept to production solo as the only engineer: a 22-table relational data model and nine automation pipelines that replaced four teams' spreadsheet tracking with one system of record.</li>
+          <li>Built the constraint and data-quality layer over a 120-field intake pipeline, so bad data is rejected at entry rather than cleaned up later.</li>
+          <li>Developed the real-time program health dashboards staff use daily, plus the interfaces and streamlined intake processes behind them.</li>
+          <li>Owned the architecture decision, evaluating a custom build against Microsoft Lists with Power Automate on cost and maintainability.</li>
+          <li>Converted operational requirements from four program pillars into a schema that holds as the program changes.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Airtable</span><span class="tag">Automation</span><span class="tag">Relational Data Modeling</span>
+          <span class="tag">Data Workflows</span><span class="tag">Dashboards</span><span class="tag">System Design</span>
+        </div>
+      </article>
+
+      <article class="xp rise">
+        <div class="xp-head">
+          <div>
+            <h3>Graduate Research Assistant</h3>
+            <p class="org">University of Georgia</p>
+          </div>
+          <p class="when">Aug 2025 — May 2026</p>
+        </div>
+        <ul>
+          <li>Built AI-assisted automation in Python, pairing retrieval and ranking logic with structured JSON output and SQL-backed validation.</li>
+          <li>Created labeled evaluation datasets and reliability checks that caught data and model defects before release.</li>
+          <li>Designed human-in-the-loop verification for cases where automated confidence was not sufficient to decide alone.</li>
+          <li>Worked with retrieval-augmented and Generative AI systems as part of ongoing research.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">AI/ML</span><span class="tag">Retrieval</span><span class="tag">RAG</span>
+          <span class="tag">SQL</span><span class="tag">JSON</span><span class="tag">Evaluation</span><span class="tag">Generative AI</span>
+        </div>
+      </article>
+
+      <article class="xp rise">
+        <div class="xp-head">
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">CrimsonLogic</p>
+          </div>
+          <p class="when">Feb 2023 — May 2025</p>
+        </div>
+        <ul>
+          <li>Owned enterprise workflow features end to end, from component architecture and client-side state in React, Angular, and TypeScript through the Java and Spring Boot services behind them.</li>
+          <li>Delivered 30+ production REST and J2EE APIs across 8 enterprise workflows in Java, Spring Boot, and Hibernate/JPA, defining request and response contracts that client teams integrated against directly.</li>
+          <li>Built a reusable component and form pattern library that cut duplicated UI code across the platform, applying responsive layouts and accessible markup for daily enterprise users.</li>
+          <li>Tuned SQL Server queries, stored procedures, and indexes on high-volume tables, cutting response times on the slowest workflow endpoints and keeping them stable as data volume grew.</li>
+          <li>Debugged production incidents across the service and database layers using log analysis and Postman request tracing, shipping fixes without disrupting live enterprise users.</li>
+          <li>Ran delivery in Git with feature branching and pull-request code review, gated by automated Jenkins build and test runs before merge, shipping containerized services with Docker.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">Hibernate</span>
+          <span class="tag">JPA</span><span class="tag">SQL Server</span><span class="tag">React</span><span class="tag">Angular</span>
+          <span class="tag">TypeScript</span><span class="tag">Query Tuning</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">Git</span><span class="tag">CI/CD</span><span class="tag">Agile</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <p class="eyebrow rise">Selected work</p>
+    <h2 class="s-title rise">Five systems, and the decisions behind them</h2>
+    <p class="s-lede rise d1">Each is written as a case study: the problem, what I built, the engineering calls I made, and what shipped.</p>
+
+    <div class="projects">
+
+      <!-- ---------------- PROJECT 1 ---------------- -->
+      <article class="proj rise" id="p1">
+        <div class="proj-top">
+          <div>
+            <p class="proj-index">Project 01 · AI / RAG · Jan 2026 — Present</p>
+            <h3>Forensic Triage Agent for Security Operations Centers</h3>
+            <dl class="pblock">
+              <div class="pline"><dt>Problem</dt><dd>SOC analysts face ambiguous intrusion-detection alerts and have to decide, by hand and under time pressure, which forensic artifacts are worth collecting first. A generic LLM answer doesn't help — it isn't specific enough to act on.</dd></div>
+              <div class="pline"><dt>Built</dt><dd>An agent that ingests ambiguous IDS logs and returns specific, prioritized forensic directives — which kernel artifacts to collect, in what order — cutting the manual triage burden on analysts.</dd></div>
+              <div class="pline"><dt>Engineering</dt><dd>A retrieval pipeline mapping IDS alerts to forensic artifacts, ranking logic that orders evidence-collection steps by priority, structured output validation, and coding agents as the primary development workflow with every generated change reviewed and tested before it lands.</dd></div>
+              <div class="pline"><dt>Impact</dt><dd>Turns an ambiguous alert into an ordered, checkable collection plan instead of a paragraph of prose — output that a downstream tool or a human analyst can act on directly.</dd></div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">LLM Integration</span><span class="tag">Retrieval</span><span class="tag">Ranking</span>
+              <span class="tag">Structured Output Validation</span><span class="tag">AI-Assisted Development</span><span class="tag">Security Operations</span>
+            </div>
+            <div class="proj-actions">
+              <button class="ghost" type="button" data-case="c1" aria-expanded="false" aria-controls="c1">
+                View Case Study
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <a class="ghost" href="https://github.com/geethapriya1625" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+          <div class="diagram-mini" role="img" aria-label="Pipeline: IDS alert, retrieval over forensic artifact knowledge, priority ranking, context assembly, LLM reasoning, structured directives, validation, analyst review.">
+            <svg viewBox="0 0 360 300" aria-hidden="true">
+              <text class="n-title" x="10" y="14">TRIAGE PIPELINE</text>
+              <g>
+                <rect class="n-box" x="10" y="24" width="150" height="34" rx="8"/><text class="n-label" x="24" y="41">IDS Alert</text><text class="n-sub" x="24" y="52">AMBIGUOUS LOG</text>
+                <path class="edge" d="M85 58 V 72"/><path class="edge-flow" d="M85 58 V 72"/>
+                <rect class="n-box" x="10" y="72" width="150" height="34" rx="8"/><text class="n-label" x="24" y="89">Retrieval</text><text class="n-sub" x="24" y="100">ALERT → ARTIFACT MAP</text>
+                <path class="edge" d="M85 106 V 120"/><path class="edge-flow" d="M85 106 V 120"/>
+                <rect class="n-box" x="10" y="120" width="150" height="34" rx="8"/><text class="n-label" x="24" y="137">Priority Ranking</text><text class="n-sub" x="24" y="148">EVIDENCE ORDER</text>
+                <path class="edge" d="M85 154 V 168"/><path class="edge-flow" d="M85 154 V 168"/>
+                <rect class="n-box" x="10" y="168" width="150" height="34" rx="8"/><text class="n-label" x="24" y="189">Context</text>
+                <path class="edge" d="M85 202 V 226 H 200"/><path class="edge-flow" d="M85 202 V 226 H 200"/>
+                <rect class="n-box n-box-accent" x="200" y="24" width="150" height="34" rx="8"/><text class="n-label" x="214" y="45">LLM Reasoning</text>
+                <path class="edge" d="M275 58 V 72"/><path class="edge-flow v" d="M275 58 V 72"/>
+                <rect class="n-box" x="200" y="72" width="150" height="34" rx="8"/><text class="n-label" x="214" y="89">Forensic Directives</text><text class="n-sub" x="214" y="100">STRUCTURED OUTPUT</text>
+                <path class="edge" d="M275 106 V 120"/><path class="edge-flow v" d="M275 106 V 120"/>
+                <rect class="n-box" x="200" y="120" width="150" height="34" rx="8"/><text class="n-label" x="214" y="137">Output Validation</text><text class="n-sub" x="214" y="148">SHAPE + CONTENT CHECK</text>
+                <path class="edge" d="M275 158 V 172"/><path class="edge-flow v" d="M275 158 V 172"/>
+                <rect class="n-box" x="200" y="172" width="150" height="34" rx="8"/><text class="n-label" x="214" y="193">SOC Analyst</text>
+                <path class="edge" d="M200 226 H 275 V 206"/>
+                <rect class="n-box" x="200" y="240" width="150" height="34" rx="8"/><text class="n-label" x="214" y="261">Collection Plan</text>
+                <path class="edge" d="M275 206 V 240"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="case" id="c1" data-open="false"><div class="case-in"><div class="case-body">
+          <div class="case-block"><h4>Overview</h4><p>A RAG agent for security operations centers. It takes an ambiguous intrusion-detection log and returns a prioritized list of forensic directives — which kernel artifacts to collect and in what order — rather than a generic description of the alert.</p></div>
+          <div class="case-block"><h4>Problem</h4><p>IDS alerts are noisy and rarely self-explanatory. An analyst has to decide what evidence to preserve first, and that judgment is both time-critical and easy to get wrong. A language model on its own produces fluent text that isn't specific enough to act on.</p></div>
+          <div class="case-block"><h4>My Role</h4><p>Sole engineer. I designed the retrieval pipeline that maps alerts to forensic artifacts, the ranking logic that orders collection steps by priority, and the validation around the model's output.</p></div>
+          <div class="case-block"><h4>Architecture</h4><p>IDS alert → retrieval over the alert-to-artifact mapping → priority ranking → context assembly → LLM reasoning → structured forensic directives → output validation → analyst review, ending in an ordered collection plan.</p></div>
+          <div class="case-block full"><h4>Engineering Decisions</h4><ul>
+            <li><b>Retrieval carries the domain knowledge, not the prompt.</b> The alert-to-artifact mapping lives in the retrieval layer where it can be inspected and corrected, instead of being baked into prompt text.</li>
+            <li><b>Ranking is its own step.</b> Priority ordering is the actual product here — an unordered list of ten artifacts is no more useful than the raw alert — so it's explicit logic rather than something the model is asked to do implicitly.</li>
+            <li><b>Structured output as the contract.</b> Directives come back in a fixed shape, so they can be validated, diffed, and consumed by tooling instead of parsed out of prose.</li>
+            <li><b>Validate the shape and the content.</b> Output checks run before anything is shown, so a confidently wrong or malformed response fails loudly rather than reaching an analyst.</li>
+            <li><b>The analyst stays in the loop.</b> The agent proposes a collection plan; it does not act on the system. The person decides.</li>
+            <li><b>Coding agents as the build workflow.</b> Development runs through coding agents, with every generated change read and tested before it merges — speed without giving up review.</li>
+          </ul></div>
+          <div class="case-block"><h4>Implementation</h4><p>Python throughout, with the retrieval pipeline, ranking logic, and validation as separately runnable stages so a failure can be isolated to one step rather than debugged across the whole agent.</p></div>
+          <div class="case-block"><h4>Challenges</h4><p>Mapping ambiguous alert text to the right forensic artifacts, defining a priority order that holds across different intrusion patterns, and keeping model output inside a strict schema without losing the specificity that makes the directives useful.</p></div>
+          <div class="case-block"><h4>Result</h4><p>In active development. The pipeline turns an ambiguous alert into an ordered, validated collection plan — output an analyst or a downstream tool can act on directly.</p></div>
+          <div class="case-block"><h4>What I Learned</h4><p>The generative step is the small part. Retrieval quality, ranking, and output validation are what decide whether an AI feature is usable in a domain where being confidently wrong has a cost.</p></div>
+          <div class="case-block full"><h4>Tech Stack</h4><div class="stack">
+            <span class="tag">Python</span><span class="tag">RAG</span><span class="tag">LLM Integration</span><span class="tag">Retrieval</span><span class="tag">Ranking</span>
+            <span class="tag">Structured Output Validation</span><span class="tag">AI-Assisted Development</span>
+          </div></div>
+        </div></div></div>
+      </article>
+
+      <!-- ---------------- PROJECT 2 ---------------- -->
+      <article class="proj rise" id="p2">
+        <div class="proj-top">
+          <div>
+            <p class="proj-index">Project 02 · Data &amp; Automation</p>
+            <h3>Program Operations Data &amp; Automation Platform</h3>
+            <dl class="pblock">
+              <div class="pline"><dt>Problem</dt><dd>Four teams tracked overlapping program information in separate spreadsheets. The same facts were re-entered in different places, relationships between records existed only in people's heads, and reporting meant reassembling data by hand every time.</dd></div>
+              <div class="pline"><dt>Built</dt><dd>A 22-table relational data model and nine automation pipelines that replaced four teams' spreadsheet tracking with a single system of record — plus a 120-field intake pipeline, real-time program health dashboards, and purpose-built interfaces.</dd></div>
+              <div class="pline"><dt>Engineering</dt><dd>Relational modeling of operational requirements, a constraint and data-quality layer enforced at intake, nine automation pipelines for routing and processing, and views designed around how each group actually works.</dd></div>
+              <div class="pline"><dt>Impact</dt><dd>Four teams' spreadsheet tracking became one system of record: a single place for each fact, routine steps handled automatically, and dashboards staff read daily off live data.</dd></div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Airtable</span><span class="tag">Relational Data Modeling</span><span class="tag">Automation</span>
+              <span class="tag">Data Workflows</span><span class="tag">Dashboards</span><span class="tag">System Design</span>
+            </div>
+            <div class="proj-actions">
+              <button class="ghost" type="button" data-case="c2" aria-expanded="false" aria-controls="c2">
+                View Case Study
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="diagram-mini" role="img" aria-label="Data architecture: intake forms feed automation, which writes into a relational core of about 22 tables across four pillars, surfaced through dashboards and interfaces.">
+            <svg viewBox="0 0 360 300" aria-hidden="true">
+              <text class="n-title" x="10" y="14">DATA ARCHITECTURE</text>
+              <rect class="n-box" x="10" y="24" width="150" height="34" rx="8"/><text class="n-label" x="24" y="45">Intake Forms</text>
+              <rect class="n-box" x="200" y="24" width="150" height="34" rx="8"/><text class="n-label" x="214" y="45">Manual Sources</text>
+              <path class="edge" d="M85 58 V 76 H 180 V 92"/><path class="edge-flow" d="M85 58 V 76 H 180 V 92"/>
+              <path class="edge" d="M275 58 V 76 H 180 V 92"/><path class="edge-flow" d="M275 58 V 76 H 180 V 92"/>
+              <rect class="n-box n-box-accent" x="105" y="92" width="150" height="34" rx="8"/><text class="n-label" x="119" y="110">Automation Layer</text><text class="n-sub" x="119" y="120">9 PIPELINES</text>
+              <path class="edge" d="M180 126 V 142"/><path class="edge-flow" d="M180 126 V 142"/>
+              <rect class="n-box" x="30" y="142" width="300" height="66" rx="10"/>
+              <text class="n-label" x="46" y="163">Relational Core · ~22 tables</text>
+              <text class="n-sub" x="46" y="176">120+ STRUCTURED FIELDS</text>
+              <line class="edge" x1="46" y1="184" x2="314" y2="184"/>
+              <text class="n-sub" x="46" y="198">PILLAR 1 · PILLAR 2 · PILLAR 3 · PILLAR 4</text>
+              <path class="edge" d="M110 208 V 226 V 240"/><path class="edge-flow v" d="M110 208 V 240"/>
+              <path class="edge" d="M250 208 V 240"/><path class="edge-flow v" d="M250 208 V 240"/>
+              <rect class="n-box" x="30" y="240" width="160" height="34" rx="8"/><text class="n-label" x="44" y="261">Dashboards</text>
+              <rect class="n-box" x="200" y="240" width="130" height="34" rx="8"/><text class="n-label" x="214" y="261">Interfaces</text>
+            </svg>
+          </div>
+        </div>
+        <div class="case" id="c2" data-open="false"><div class="case-in"><div class="case-body">
+          <div class="case-block"><h4>Overview</h4><p>An operational data platform that models a program's real working structure — four pillars, 22 related tables, a 120-field intake — and automates, through nine pipelines, the processing that used to happen by hand.</p></div>
+          <div class="case-block"><h4>Problem</h4><p>Four teams kept their own spreadsheets. The same information was entered more than once, relationships between records existed only in people's heads, and reporting meant reassembling data every time.</p></div>
+          <div class="case-block"><h4>My Role</h4><p>Sole engineer, concept to production. I took operational requirements from the people doing the work and converted them into a schema, nine automation pipelines, and the interfaces and dashboards they use day to day.</p></div>
+          <div class="case-block"><h4>Architecture</h4><p>Intake forms and existing sources feed the automation layer, which writes into a relational core organized by program pillar. Dashboards and role-specific interfaces read from that same core, so there is one source of truth.</p></div>
+          <div class="case-block full"><h4>Engineering Decisions</h4><ul>
+            <li><b>Model the domain first.</b> The four pillars came from how the program actually operates, not from convenient spreadsheet layout — the schema follows the work.</li>
+            <li><b>One fact, one home.</b> Linked records instead of duplicated columns, so a change updates everywhere rather than drifting between copies.</li>
+            <li><b>Structure at the door.</b> Validation and required fields sit in the intake path, because cleaning data later costs far more than constraining it at entry.</li>
+            <li><b>Automate the repetitive steps, not the judgment calls.</b> Routing, status changes, and processing are automated; decisions stay with people.</li>
+            <li><b>Views per audience.</b> Each of the four teams gets an interface shaped to their task instead of one table everyone has to interpret.</li>
+            <li><b>Buy versus build, decided on cost and maintainability.</b> I evaluated a custom build against Microsoft Lists with Power Automate before committing, rather than defaulting to the tool already in the stack.</li>
+          </ul></div>
+          <div class="case-block"><h4>Implementation</h4><p>Built on Airtable as the relational and automation platform: tables and link fields for the data model, nine automation pipelines for intake and workflow, and dashboards plus interfaces as the delivery surface.</p></div>
+          <div class="case-block"><h4>Challenges</h4><p>Turning informal processes into a schema that stays correct as the program changes — and keeping the model normalized enough to trust while staying simple enough for non-technical users to work in.</p></div>
+          <div class="case-block"><h4>Result</h4><p>One system of record covering four pillars, in production and used daily — automated intake, live program health dashboards, and interfaces replacing four teams' separate spreadsheets.</p></div>
+          <div class="case-block"><h4>What I Learned</h4><p>Most operational problems are data-modeling problems wearing a workflow costume. Getting the entities and relationships right removes work that automation would otherwise have to paper over.</p></div>
+          <div class="case-block full"><h4>Tech Stack</h4><div class="stack">
+            <span class="tag">Airtable</span><span class="tag">Relational Data Modeling</span><span class="tag">Workflow Automation</span>
+            <span class="tag">Dashboards</span><span class="tag">Interfaces</span><span class="tag">Data Validation</span><span class="tag">System Design</span>
+          </div></div>
+        </div></div></div>
+      </article>
+
+      <!-- ---------------- PROJECT 3 ---------------- -->
+      <article class="proj rise" id="p3">
+        <div class="proj-top">
+          <div>
+            <p class="proj-index">Project 03 · Backend · CrimsonLogic</p>
+            <h3>Enterprise Backend API Platform</h3>
+            <dl class="pblock">
+              <div class="pline"><dt>Problem</dt><dd>Enterprise workflows needed backend services that enforced business rules consistently, integrated with a SQL Server data model, and stayed debuggable once real users depended on them.</dd></div>
+              <div class="pline"><dt>Built</dt><dd>30+ production REST/J2EE APIs supporting approximately 8 enterprise workflows, with Spring Boot service logic, Hibernate/JPA persistence, and validation at the API boundary.</dd></div>
+              <div class="pline"><dt>Engineering</dt><dd>Layered separation between controllers, services, and persistence; request and response contracts client teams integrated against directly; SQL Server query, stored-procedure and index tuning on high-volume tables; production incident debugging via log analysis and Postman request tracing; Jenkins-gated CI/CD with Docker.</dd></div>
+              <div class="pline"><dt>Impact</dt><dd>A consistent API surface multiple workflows and frontends built against, with response times on the slowest endpoints cut and held stable as data volume grew, and defects traced across layers rather than patched wherever they surfaced.</dd></div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST</span><span class="tag">J2EE</span>
+              <span class="tag">Hibernate</span><span class="tag">JPA</span><span class="tag">SQL Server</span>
+              <span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+            </div>
+            <div class="proj-actions">
+              <button class="ghost" type="button" data-case="c3" aria-expanded="false" aria-controls="c3">
+                View Case Study
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <span class="placeholder">Proprietary — code not public</span>
+            </div>
+          </div>
+          <div class="diagram-mini" role="img" aria-label="Request path: client to REST API to Spring Boot service to business logic to JPA and Hibernate to SQL Server.">
+            <svg viewBox="0 0 360 300" aria-hidden="true">
+              <text class="n-title" x="10" y="14">REQUEST LIFECYCLE</text>
+              <rect class="n-box" x="60" y="24" width="240" height="36" rx="8"/><text class="n-label" x="76" y="46">Client</text><text class="n-sub" x="255" y="46">WEB · SERVICE</text>
+              <path class="edge" d="M180 60 V 76"/><path class="edge-flow" d="M180 60 V 76"/>
+              <rect class="n-box n-box-accent" x="60" y="76" width="240" height="36" rx="8"/><text class="n-label" x="76" y="98">REST API</text><text class="n-sub" x="240" y="98">VALIDATION · AUTH</text>
+              <path class="edge" d="M180 112 V 128"/><path class="edge-flow" d="M180 112 V 128"/>
+              <rect class="n-box" x="60" y="128" width="240" height="36" rx="8"/><text class="n-label" x="76" y="150">Spring Boot Service</text>
+              <path class="edge" d="M180 164 V 180"/><path class="edge-flow" d="M180 164 V 180"/>
+              <rect class="n-box" x="60" y="180" width="240" height="36" rx="8"/><text class="n-label" x="76" y="202">Business Logic</text><text class="n-sub" x="243" y="202">~8 WORKFLOWS</text>
+              <path class="edge" d="M180 216 V 232"/><path class="edge-flow" d="M180 216 V 232"/>
+              <rect class="n-box" x="60" y="232" width="240" height="36" rx="8"/><text class="n-label" x="76" y="254">JPA / Hibernate</text>
+              <path class="edge" d="M180 268 V 282"/><path class="edge-flow" d="M180 268 V 282"/>
+              <rect class="n-box" x="60" y="282" width="240" height="14" rx="6"/><text class="n-sub" x="76" y="292">SQL SERVER</text>
+            </svg>
+          </div>
+        </div>
+        <div class="case" id="c3" data-open="false"><div class="case-in"><div class="case-body">
+          <div class="case-block"><h4>Overview</h4><p>The backend half of a production enterprise platform: REST and J2EE services in Java and Spring Boot, persisted through Hibernate/JPA to SQL Server, supporting roughly eight business workflows.</p></div>
+          <div class="case-block"><h4>Problem</h4><p>Multiple workflows needed the same underlying rules and data. Without a consistent API layer, that logic ends up duplicated in clients and drifting apart — and defects become impossible to place.</p></div>
+          <div class="case-block"><h4>My Role</h4><p>Backend engineer on a production team: building and maintaining 30+ endpoints, writing the service logic behind them, integrating with the SQL Server data model, and owning defects reported from production.</p></div>
+          <div class="case-block"><h4>Architecture</h4><p>Client → REST API → Spring Boot service → business logic → JPA/Hibernate → SQL Server, with validation at the boundary and persistence concerns kept out of the service layer.</p></div>
+          <div class="case-block full"><h4>Engineering Decisions</h4><ul>
+            <li><b>Business rules live in services, not controllers.</b> Controllers handle transport and validation; keeping logic below them let several workflows reuse the same behavior.</li>
+            <li><b>Reject bad input at the edge.</b> Validating at the API boundary means invalid state never reaches the database, where it is far more expensive to undo.</li>
+            <li><b>Errors that name the failure.</b> Consistent status codes and messages so frontend and support could tell a client mistake from a server fault without reading logs.</li>
+            <li><b>Let the ORM handle mapping, not thinking.</b> Hibernate/JPA for persistence, with generated query behavior watched deliberately — the slowest endpoints were fixed in SQL Server with index and stored-procedure work, not by adding caching on top.</li>
+            <li><b>Debug across layers, not within one.</b> Production defects were traced from the interface through the API into SQL using log analysis and Postman request tracing, because the reported symptom is rarely where the bug lives.</li>
+          </ul></div>
+          <div class="case-block"><h4>Implementation</h4><p>Java and Spring Boot for services, Hibernate/JPA over SQL Server for persistence, Git with feature branching and pull-request review, and Jenkins-gated builds shipping containerized services with Docker inside an Agile delivery cycle.</p></div>
+          <div class="case-block"><h4>Challenges</h4><p>Keeping an API surface consistent as it grew past 30 endpoints across eight workflows, and diagnosing production issues whose symptoms appeared in the UI but originated in query plans or data volume.</p></div>
+          <div class="case-block"><h4>Result</h4><p>A maintained production API platform that several enterprise workflows and frontend applications depended on daily.</p></div>
+          <div class="case-block"><h4>What I Learned</h4><p>Production ownership changes how you design. Once you are the one paged about a defect, clear boundaries, honest errors, and traceable behavior stop being style preferences.</p></div>
+          <div class="case-block full"><h4>Tech Stack</h4><div class="stack">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST</span><span class="tag">J2EE</span><span class="tag">Hibernate</span>
+            <span class="tag">JPA</span><span class="tag">SQL Server</span><span class="tag">Query Tuning</span><span class="tag">Stored Procedures</span><span class="tag">Postman</span><span class="tag">Git</span><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Agile</span>
+          </div></div>
+        </div></div></div>
+      </article>
+
+      <!-- ---------------- PROJECT 4 ---------------- -->
+      <article class="proj rise" id="p4">
+        <div class="proj-top">
+          <div>
+            <p class="proj-index">Project 04 · Full-Stack · CrimsonLogic</p>
+            <h3>Full-Stack Enterprise Application Development</h3>
+            <dl class="pblock">
+              <div class="pline"><dt>Problem</dt><dd>Enterprise users needed interfaces that handled real-world conditions — slow responses, partial data, invalid input — without leaving them guessing about what the system was doing.</dd></div>
+              <div class="pline"><dt>Built</dt><dd>Enterprise workflow features owned end to end — component architecture and client-side state in React, Angular and TypeScript, through the Java and Spring Boot services behind them — plus a reusable component and form pattern library that cut duplicated UI code across the platform.</dd></div>
+              <div class="pline"><dt>Engineering</dt><dd>A shared component and form pattern library, validation mirrored on both sides of the API, explicit loading and error states, responsive layouts with accessible markup for daily enterprise users, and troubleshooting that followed a bug wherever it actually lived.</dd></div>
+              <div class="pline"><dt>Impact</dt><dd>Less duplicated UI code across the platform, features that behaved predictably under failure, and a shorter path from a reported UI symptom to the backend or query cause behind it.</dd></div>
+            </dl>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span>
+              <span class="tag">REST APIs</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL</span><span class="tag">Responsive UI</span>
+            </div>
+            <div class="proj-actions">
+              <button class="ghost" type="button" data-case="c4" aria-expanded="false" aria-controls="c4">
+                View Case Study
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <span class="placeholder">Proprietary — code not public</span>
+            </div>
+          </div>
+          <div class="diagram-mini" role="img" aria-label="Two-way stack: React and Angular frontend, REST APIs, Spring Boot, SQL database, with validation and error states across the layers.">
+            <svg viewBox="0 0 360 300" aria-hidden="true">
+              <text class="n-title" x="10" y="14">FULL-STACK OWNERSHIP</text>
+              <rect class="n-box n-box-accent" x="40" y="24" width="280" height="44" rx="9"/>
+              <text class="n-label" x="56" y="45">React / Angular</text><text class="n-sub" x="56" y="59">TYPESCRIPT · RESPONSIVE UI · ERROR STATES</text>
+              <path class="edge" d="M180 68 V 90"/><path class="edge-flow" d="M180 68 V 90"/>
+              <path class="edge" d="M172 86 l8 -8 8 8"/><path class="edge" d="M172 72 l8 8 8 -8"/>
+              <rect class="n-box" x="40" y="90" width="280" height="44" rx="9"/>
+              <text class="n-label" x="56" y="111">REST APIs</text><text class="n-sub" x="56" y="125">CONTRACTS · VALIDATION · STATUS CODES</text>
+              <path class="edge" d="M180 134 V 156"/><path class="edge-flow" d="M180 134 V 156"/>
+              <rect class="n-box" x="40" y="156" width="280" height="44" rx="9"/>
+              <text class="n-label" x="56" y="177">Spring Boot</text><text class="n-sub" x="56" y="191">BUSINESS LOGIC · SERVICE LAYER</text>
+              <path class="edge" d="M180 200 V 222"/><path class="edge-flow" d="M180 200 V 222"/>
+              <rect class="n-box" x="40" y="222" width="280" height="44" rx="9"/>
+              <text class="n-label" x="56" y="243">SQL Database</text><text class="n-sub" x="56" y="257">RELATIONAL MODEL · QUERIES</text>
+              <text class="n-sub" x="40" y="288">ONE ENGINEER · EVERY LAYER</text>
+            </svg>
+          </div>
+        </div>
+        <div class="case" id="c4" data-open="false"><div class="case-in"><div class="case-body">
+          <div class="case-block"><h4>Overview</h4><p>Feature work owned across the whole stack of an enterprise application: React/Angular interfaces in TypeScript, the REST APIs behind them, the Spring Boot logic behind those, and the SQL data underneath.</p></div>
+          <div class="case-block"><h4>Problem</h4><p>Enterprise interfaces fail in unglamorous ways — a request hangs, a field is rejected, a list comes back empty. Handled badly, users can't tell a slow network from a broken feature.</p></div>
+          <div class="case-block"><h4>My Role</h4><p>Full-stack engineer: building UI functionality, wiring it to APIs, adjusting backend behavior when the interface exposed a gap, and troubleshooting production issues end to end.</p></div>
+          <div class="case-block"><h4>Architecture</h4><p>React/Angular ↕ REST APIs ↕ Spring Boot ↕ SQL database — a two-way relationship at every boundary, where each layer's contract shapes the one above it.</p></div>
+          <div class="case-block full"><h4>Engineering Decisions</h4><ul>
+            <li><b>Validate on both sides.</b> Client-side validation for fast feedback, server-side validation because the client is never the authority.</li>
+            <li><b>Loading and error states are features.</b> Every async path got an explicit state, so the interface always says what it is doing instead of appearing frozen.</li>
+            <li><b>Design the contract before the component.</b> Agreeing the API shape first avoided UI built around a response that later had to change.</li>
+            <li><b>Responsive by structure.</b> Layouts built to reflow rather than retrofitted with breakpoints after the fact, with accessible markup because these were tools people used all day.</li>
+            <li><b>Patterns over one-off screens.</b> Recurring form and component behavior went into a shared library, so a fix landed once instead of in every screen that had copied it.</li>
+            <li><b>Fix the layer that's actually wrong.</b> Owning both ends meant a UI symptom could be fixed in the query causing it, instead of worked around in the component.</li>
+          </ul></div>
+          <div class="case-block"><h4>Implementation</h4><p>React and Angular with TypeScript and JavaScript on the frontend; Java and Spring Boot REST services with SQL persistence on the backend; Git, Jenkins, and Docker in the delivery pipeline.</p></div>
+          <div class="case-block"><h4>Challenges</h4><p>Working across two frontend frameworks in one product, keeping validation rules consistent between client and server as requirements shifted, and designing shared components general enough to reuse without becoming impossible to change.</p></div>
+          <div class="case-block"><h4>Result</h4><p>Delivered production features with predictable failure behavior, a shared pattern library that cut duplicated UI code, and issues resolved at their source rather than masked at the surface.</p></div>
+          <div class="case-block"><h4>What I Learned</h4><p>Owning the whole path makes you a better engineer at each end: you design APIs differently once you've consumed them, and you write UI differently once you've debugged the query behind it.</p></div>
+          <div class="case-block full"><h4>Tech Stack</h4><div class="stack">
+            <span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">HTML</span>
+            <span class="tag">CSS</span><span class="tag">REST APIs</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL Server</span><span class="tag">Git</span>
+          </div></div>
+        </div></div></div>
+      </article>
+
+      <!-- ---------------- PROJECT 5 ---------------- -->
+      <article class="proj rise" id="p5">
+        <div class="proj-top">
+          <div>
+            <p class="proj-index">Project 05 · Machine Learning · Jan 2023</p>
+            <h3>Bitcoin Price Movement Prediction from Twitter Signals</h3>
+            <dl class="pblock">
+              <div class="pline"><dt>Problem</dt><dd>Social engagement around an asset moves faster than price does — but raw Twitter data is noisy, unstructured, and not directly usable as a model input.</dd></div>
+              <div class="pline"><dt>Built</dt><dd>A Python feature-engineering pipeline over raw Twitter data, feeding a Q-learning model trained on engagement signals to predict short-term Bitcoin price movement.</dd></div>
+              <div class="pline"><dt>Engineering</dt><dd>Attribute classification over tweet data, engagement and sentiment feature extraction, and a reinforcement-learning formulation where the model learns a policy over signals rather than fitting a single regression.</dd></div>
+              <div class="pline"><dt>Impact</dt><dd>An end-to-end pipeline from raw social data to a trained model — the data-engineering half of the problem treated as seriously as the modeling half.</dd></div>
+            </dl>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Q-Learning</span><span class="tag">Machine Learning</span>
+              <span class="tag">Feature Engineering</span><span class="tag">Data Pipelines</span>
+            </div>
+          </div>
+          <div class="diagram-mini" role="img" aria-label="Pipeline: raw Twitter data, feature engineering over engagement and sentiment signals, Q-learning model, short-term price movement prediction.">
+            <svg viewBox="0 0 360 200" aria-hidden="true">
+              <text class="n-title" x="10" y="14">ML PIPELINE</text>
+              <rect class="n-box" x="40" y="24" width="280" height="34" rx="8"/>
+              <text class="n-label" x="56" y="45">Raw Twitter Data</text>
+              <path class="edge" d="M180 58 V 74"/><path class="edge-flow" d="M180 58 V 74"/>
+              <rect class="n-box" x="40" y="74" width="280" height="38" rx="8"/>
+              <text class="n-label" x="56" y="93">Feature Engineering</text><text class="n-sub" x="56" y="105">ENGAGEMENT · SENTIMENT SIGNALS</text>
+              <path class="edge" d="M180 112 V 128"/><path class="edge-flow" d="M180 112 V 128"/>
+              <rect class="n-box n-box-accent" x="40" y="128" width="280" height="34" rx="8"/>
+              <text class="n-label" x="56" y="149">Q-Learning Model</text>
+              <path class="edge" d="M180 162 V 176"/><path class="edge-flow" d="M180 162 V 176"/>
+              <rect class="n-box" x="40" y="176" width="280" height="18" rx="7"/>
+              <text class="n-sub" x="56" y="188">SHORT-TERM PRICE MOVEMENT</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <p class="eyebrow rise">Technical skills</p>
+    <h2 class="s-title rise">Organized by what it does, not by percentage</h2>
+    <p class="s-lede rise d1">Hands-on technologies are the ones I've used to build and ship. Exposure areas are marked separately — I'd rather be accurate than impressive.</p>
+    <div class="legend rise d1">
+      <span><i class="key" aria-hidden="true"></i> Hands-on — used in production or project work</span>
+      <span><i class="key learn" aria-hidden="true"></i> Exposure / actively learning</span>
+    </div>
+
+    <div class="skills">
+      <div class="sgroup rise"><h3><i></i>Languages</h3><div class="chips">
+        <span class="chip">Java</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">C#</span><span class="chip">HTML</span><span class="chip">CSS</span>
+      </div></div>
+      <div class="sgroup rise d1"><h3><i></i>Backend &amp; APIs</h3><div class="chips">
+        <span class="chip">Spring Boot</span><span class="chip">REST API Design</span><span class="chip">J2EE</span><span class="chip">Hibernate</span><span class="chip">JPA</span><span class="chip">Microservices</span><span class="chip">OOP</span>
+      </div></div>
+      <div class="sgroup rise d2"><h3><i></i>Frontend</h3><div class="chips">
+        <span class="chip">React</span><span class="chip">Angular</span><span class="chip">Component Architecture</span><span class="chip">Client-Side State</span><span class="chip">Responsive Design</span><span class="chip">Accessibility</span>
+      </div></div>
+      <div class="sgroup rise"><h3><i></i>Databases &amp; Data</h3><div class="chips">
+        <span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Query &amp; Index Optimization</span><span class="chip">Stored Procedures</span><span class="chip">Data Modeling</span><span class="chip">Structured JSON</span>
+      </div></div>
+      <div class="sgroup rise d1"><h3><i></i>AI &amp; AI-Assisted Development</h3><div class="chips">
+        <span class="chip">RAG Pipelines</span><span class="chip">LLM Integration</span><span class="chip">Retrieval &amp; Ranking</span><span class="chip">Structured-Output Validation</span><span class="chip">Evaluation Datasets</span><span class="chip">Human-in-the-Loop</span><span class="chip">Coding Agents</span>
+      </div></div>
+      <div class="sgroup rise d2"><h3><i></i>Cloud, DevOps &amp; Practices</h3><div class="chips">
+        <span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Linux</span><span class="chip">Git &amp; PR Review</span><span class="chip">Unit / Integration / Regression Testing</span><span class="chip">Debugging</span><span class="chip">Agile / Scrum</span>
+      </div></div>
+      <div class="sgroup learning rise"><h3><i></i>Working knowledge</h3><div class="chips">
+        <span class="chip">Go</span><span class="chip">C / C++</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">GCP</span><span class="chip">Distributed Systems</span>
+      </div>
+      <p class="snote">Coursework and self-directed learning — not claimed as professional production experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="philosophy">
+  <div class="wrap">
+    <p class="eyebrow rise">Approach</p>
+    <h2 class="s-title rise">How I Build</h2>
+  </div>
+  <div class="wrap">
+    <div class="principles">
+      <div class="principle rise"><b>01</b><h3>Understand the system</h3><p>Start with the data, workflow, users, and constraints before choosing technology.</p></div>
+      <div class="principle rise d1"><b>02</b><h3>Design for reliability</h3><p>Build clear APIs, structured data models, validation, observability, and predictable failure handling.</p></div>
+      <div class="principle rise d2"><b>03</b><h3>Ship end-to-end</h3><p>Think beyond individual components — frontend, backend, database, automation, deployment, and user experience all matter.</p></div>
+      <div class="principle rise d3"><b>04</b><h3>Use AI where it adds value</h3><p>Treat AI as an engineering capability, not a gimmick. Combine retrieval, validation, evaluation, and human oversight when reliability matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap">
+    <p class="eyebrow rise">Education</p>
+    <h2 class="s-title rise">Academic background</h2>
+    <div class="edu">
+      <div class="edu-item rise">
+        <h3>University of Georgia</h3>
+        <p class="deg">Master of Science in Computer Science</p>
+        <p class="meta"><span>Aug 2025 — Dec 2026 (expected)</span><span>Athens, GA</span></p>
+      </div>
+      <div class="edu-item rise d1">
+        <h3>Nagarjuna College of Engineering and Technology</h3>
+        <p class="deg">Bachelor of Engineering in Computer Science</p>
+        <p class="meta"><span>Jun 2019 — May 2023</span><span>Bangalore, India</span></p>
+      </div>
+    </div>
+    <div class="certs rise d2">
+      <h3>Certifications &amp; coursework</h3>
+      <div class="chips">
+        <span class="chip">AWS Academy — Cloud Foundations</span>
+        <span class="chip">AWS Academy — Machine Learning Foundations</span>
+        <span class="chip">Internshala — Web Development</span>
+        <span class="chip">Internshala — Python</span>
+        <span class="chip">W3Schools — Web Development</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rise">Contact</p>
+    <h2 class="rise">Let's build something meaningful.</h2>
+    <p class="s-lede rise d1">I'm currently exploring Software Engineering, Backend, Full-Stack, and AI Engineering opportunities where I can contribute strong engineering fundamentals while continuing to build intelligent, scalable systems.</p>
+    <div class="cta-row rise d2">
+      <a class="btn btn-primary" href="mailto:GeethaPriya.K@uga.edu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email Me
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/kanikireddy" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/geethapriya1625" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="GeethaPriyaResume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+    <dl class="coords rise d3">
+      <div class="coord"><dt>Email</dt><dd><a href="mailto:GeethaPriya.K@uga.edu">GeethaPriya.K@uga.edu</a></dd></div>
+      <div class="coord"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kanikireddy" target="_blank" rel="noopener">linkedin.com/in/kanikireddy</a></dd></div>
+      <div class="coord"><dt>GitHub</dt><dd><a href="https://github.com/geethapriya1625" target="_blank" rel="noopener">github.com/geethapriya1625</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Geetha Priya Kanikireddy</span>
+    <span>Software Engineer · Backend &amp; Full-Stack · AI / GenAI</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var d=document;
+  d.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* sticky nav state */
+  var nav=d.getElementById('nav');
+  var onScroll=function(){ nav.setAttribute('data-stuck', window.scrollY>12?'true':'false'); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* mobile drawer */
+  var mb=d.getElementById('menuBtn'), dr=d.getElementById('drawer');
+  mb.addEventListener('click',function(){
+    var open=dr.getAttribute('data-open')==='true';
+    dr.setAttribute('data-open',String(!open));
+    mb.setAttribute('aria-expanded',String(!open));
+    mb.setAttribute('aria-label',!open?'Close menu':'Open menu');
+  });
+  dr.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){dr.setAttribute('data-open','false');mb.setAttribute('aria-expanded','false');}
+  });
+
+  /* case studies */
+  Array.prototype.forEach.call(d.querySelectorAll('[data-case]'),function(btn){
+    btn.addEventListener('click',function(){
+      var panel=d.getElementById(btn.getAttribute('data-case'));
+      var open=panel.getAttribute('data-open')==='true';
+      panel.setAttribute('data-open',String(!open));
+      btn.setAttribute('aria-expanded',String(!open));
+      btn.firstChild.nodeValue = !open ? '\n                Hide Case Study\n                ' : '\n                View Case Study\n                ';
+    });
+  });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* entrance reveals */
+  var rises=d.querySelectorAll('.rise');
+  if(reduce || !('IntersectionObserver' in window)){
+    Array.prototype.forEach.call(rises,function(el){el.classList.add('in');});
+  } else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    Array.prototype.forEach.call(rises,function(el){io.observe(el);});
+    setTimeout(function(){ Array.prototype.forEach.call(rises,function(el){el.classList.add('in');}); },2500);
+  }
+
+  /* scroll spy */
+  var ids=['top','about','experience','projects','skills','education','contact'];
+  var links={};
+  Array.prototype.forEach.call(d.querySelectorAll('.nav-links a'),function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+  });
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var a=links[en.target.id];
+        if(!a) return;
+        if(en.isIntersecting){
+          for(var k in links){ links[k].removeAttribute('aria-current'); }
+          a.setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    ids.forEach(function(id){var s=d.getElementById(id); if(s) spy.observe(s);});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var d=document, w=window;
+  var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine   = w.matchMedia && w.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ---------- 1. hero node field (canvas) ---------- */
+  (function(){
+    var c=d.getElementById('field'); if(!c) return;
+    var ctx=c.getContext('2d'), hero=c.parentNode, nodes=[], raf=null, visible=true, W=0,H=0,DPR=1;
+    function size(){
+      DPR=Math.min(w.devicePixelRatio||1,2);
+      W=hero.offsetWidth; H=hero.offsetHeight;
+      c.width=W*DPR; c.height=H*DPR; c.style.width=W+'px'; c.style.height=H+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      var target=Math.round(Math.min(46,Math.max(16,W/26)));
+      nodes=[];
+      for(var i=0;i<target;i++){
+        nodes.push({x:Math.random()*W,y:Math.random()*H,
+          vx:(Math.random()-.5)*.14,vy:(Math.random()-.5)*.14,r:Math.random()*1.4+.7});
+      }
+    }
+    var mx=-999,my=-999;
+    if(fine){
+      hero.addEventListener('pointermove',function(e){
+        var b=hero.getBoundingClientRect(); mx=e.clientX-b.left; my=e.clientY-b.top;
+      });
+      hero.addEventListener('pointerleave',function(){mx=-999;my=-999;});
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<nodes.length;i++){
+        var n=nodes[i];
+        n.x+=n.vx; n.y+=n.vy;
+        if(n.x<0||n.x>W) n.vx*=-1;
+        if(n.y<0||n.y>H) n.vy*=-1;
+        for(var j=i+1;j<nodes.length;j++){
+          var m=nodes[j], dx=n.x-m.x, dy=n.y-m.y, dist=Math.sqrt(dx*dx+dy*dy);
+          if(dist<128){
+            ctx.strokeStyle='rgba(120,150,235,'+((1-dist/128)*.16).toFixed(3)+')';
+            ctx.lineWidth=1;
+            ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(m.x,m.y); ctx.stroke();
+          }
+        }
+        var pdx=n.x-mx, pdy=n.y-my, pd=Math.sqrt(pdx*pdx+pdy*pdy);
+        var near = pd<150;
+        if(near){
+          ctx.strokeStyle='rgba(140,170,255,'+((1-pd/150)*.22).toFixed(3)+')';
+          ctx.lineWidth=1;
+          ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(mx,my); ctx.stroke();
+        }
+        ctx.fillStyle= near ? 'rgba(150,178,255,.75)' : 'rgba(130,152,215,.42)';
+        ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,6.2832); ctx.fill();
+      }
+      raf=requestAnimationFrame(draw);
+    }
+    function start(){ if(!raf && visible && !reduce) raf=requestAnimationFrame(draw); }
+    function stop(){ if(raf){cancelAnimationFrame(raf); raf=null;} }
+    size(); 
+    if(reduce){ draw(); cancelAnimationFrame(raf); raf=null; } else { start(); }
+    var t; w.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){size(); if(reduce){draw();cancelAnimationFrame(raf);raf=null;}},180); });
+    if('IntersectionObserver' in w){
+      new IntersectionObserver(function(en){
+        visible=en[0].isIntersecting; visible?start():stop();
+      },{threshold:.02}).observe(hero);
+    }
+    d.addEventListener('visibilitychange',function(){ d.hidden?stop():start(); });
+  })();
+
+  /* ---------- 2. hero stack: pointer-driven 3D ---------- */
+  (function(){
+    var stage=d.getElementById('stage'), stack=d.getElementById('stack3d');
+    if(!stage||!stack||!fine||reduce) return;
+    var rx=58, rz=-38, tid;
+    stage.addEventListener('pointermove',function(e){
+      var b=stage.getBoundingClientRect();
+      var px=(e.clientX-b.left)/b.width-.5, py=(e.clientY-b.top)/b.height-.5;
+      stage.setAttribute('data-pointer','true');
+      stack.style.transform='rotateX('+(rx-py*22)+'deg) rotateZ('+(rz+px*26)+'deg)';
+      clearTimeout(tid);
+    });
+    stage.addEventListener('pointerleave',function(){
+      stack.style.transform='rotateX('+rx+'deg) rotateZ('+rz+'deg)';
+      tid=setTimeout(function(){ stage.removeAttribute('data-pointer'); stack.style.transform=''; },600);
+    });
+  })();
+
+  /* ---------- 3. card tilt + cursor glare ---------- */
+  (function(){
+    if(!fine||reduce) return;
+    var sel='.xp, .proj, .sgroup, .principle, .edu-item, .fact, .diagram-card, .certs';
+    Array.prototype.forEach.call(d.querySelectorAll(sel),function(el){
+      el.classList.add('tilt');
+      var g=d.createElement('span'); g.className='glare'; el.appendChild(g);
+      var max = el.classList.contains('proj') || el.classList.contains('xp') ? 2.2 : 4.5;
+      var frame=null;
+      el.addEventListener('pointermove',function(e){
+        var b=el.getBoundingClientRect();
+        var px=(e.clientX-b.left)/b.width, py=(e.clientY-b.top)/b.height;
+        g.style.setProperty('--gx',(px*100)+'%');
+        g.style.setProperty('--gy',(py*100)+'%');
+        if(frame) return;
+        frame=requestAnimationFrame(function(){
+          el.classList.add('live');
+          el.style.transform='perspective(1000px) rotateX('+((.5-py)*max)+'deg) rotateY('+((px-.5)*max)+'deg) translateY(-3px)';
+          frame=null;
+        });
+      });
+      el.addEventListener('pointerleave',function(){
+        el.classList.remove('live');
+        el.style.transform='';
+      });
+    });
+  })();
+
+  /* ---------- 4. scroll parallax ---------- */
+  (function(){
+    if(reduce) return;
+    var vis=d.getElementById('stage'), aura=d.querySelector('.aura'), ticking=false;
+    function upd(){
+      var y=w.scrollY;
+      if(vis && y<900) vis.style.transform='translateY('+(y*-0.06)+'px)';
+      if(aura) aura.style.transform='translateY('+(y*0.04)+'px)';
+      ticking=false;
+    }
+    w.addEventListener('scroll',function(){
+      if(!ticking){ ticking=true; requestAnimationFrame(upd); }
+    },{passive:true});
+  })();
+
+  /* ---------- 5. stat counters ---------- */
+  (function(){
+    var els=d.querySelectorAll('.fact dd b');
+    if(!els.length) return;
+    function run(el){
+      var txt=el.textContent.trim();
+      var m=txt.match(/^(\d+)(.*)$/);
+      if(!m || reduce) return;
+      var target=parseInt(m[1],10), suffix=m[2], start=null, dur=900;
+      function step(ts){
+        if(!start) start=ts;
+        var p=Math.min((ts-start)/dur,1);
+        var eased=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*eased)+suffix;
+        if(p<1) requestAnimationFrame(step);
+      }
+      el.textContent='0'+suffix;
+      requestAnimationFrame(step);
+    }
+    if('IntersectionObserver' in w){
+      var io=new IntersectionObserver(function(en){
+        en.forEach(function(e){ if(e.isIntersecting){ run(e.target); io.unobserve(e.target); } });
+      },{threshold:.6});
+      Array.prototype.forEach.call(els,function(el){io.observe(el);});
+    }
+  })();
+})();
+</script>
+
+</body>
+</html>
